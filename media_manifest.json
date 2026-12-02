@@ -1,0 +1,878 @@
+{
+  "version": "talk-1.1-readability",
+  "sample_rate": 48000,
+  "fps": 24,
+  "common_master_gain": 6.483563958512723,
+  "prototype_amplitude_scale": 0.8478777001302779,
+  "community_source_manifest": "assets/community_mapping_manifest.json",
+  "community_copies": [
+    "comparison.mp4",
+    "explanation.mp4",
+    "formation-strong.mp4",
+    "formation-weak.mp4",
+    "panel-strong.mp4",
+    "panel-weak.mp4",
+    "state-strong.mp4",
+    "state-weak.mp4"
+  ],
+  "event_rule": "fixed node selection, forward crossings of theta=q*pi/2, interpolated on archived unwrapped trajectories; no snapping",
+  "clips": [
+    {
+      "name": "sync-weak",
+      "source": "E1_s103_K0.08",
+      "start": 0,
+      "end": 12,
+      "speed": 0.5,
+      "kind": "sync",
+      "title": "较弱的相互作用",
+      "subtitle": "同一初相与自然频率，K = 0.08",
+      "duration": 24.0,
+      "source_sha256": "0b5fd44e7e59ea2cd964ad811e214c7c0509b9a0ba1385ca61cd556d7a2e76df",
+      "voices": [
+        [
+          0,
+          50,
+          1.0
+        ],
+        [
+          4,
+          50,
+          1.0
+        ],
+        [
+          8,
+          50,
+          1.0
+        ],
+        [
+          12,
+          50,
+          1.0
+        ],
+        [
+          16,
+          50,
+          1.0
+        ],
+        [
+          20,
+          50,
+          1.0
+        ],
+        [
+          24,
+          50,
+          1.0
+        ],
+        [
+          28,
+          50,
+          1.0
+        ],
+        [
+          32,
+          50,
+          1.0
+        ],
+        [
+          36,
+          50,
+          1.0
+        ],
+        [
+          40,
+          50,
+          1.0
+        ],
+        [
+          44,
+          50,
+          1.0
+        ],
+        [
+          48,
+          50,
+          1.0
+        ],
+        [
+          52,
+          50,
+          1.0
+        ],
+        [
+          56,
+          50,
+          1.0
+        ],
+        [
+          60,
+          50,
+          1.0
+        ],
+        [
+          64,
+          50,
+          1.0
+        ],
+        [
+          68,
+          50,
+          1.0
+        ],
+        [
+          72,
+          50,
+          1.0
+        ],
+        [
+          76,
+          50,
+          1.0
+        ],
+        [
+          80,
+          50,
+          1.0
+        ],
+        [
+          84,
+          50,
+          1.0
+        ],
+        [
+          88,
+          50,
+          1.0
+        ],
+        [
+          92,
+          50,
+          1.0
+        ]
+      ],
+      "event_count": 182,
+      "peak_pcm_expected": 0.2510151574323278
+    },
+    {
+      "name": "sync-strong",
+      "source": "E1_s103_K0.6",
+      "start": 0,
+      "end": 12,
+      "speed": 0.5,
+      "kind": "sync",
+      "title": "相位关系逐渐稳定",
+      "subtitle": "同一初相与自然频率，K = 0.6",
+      "duration": 24.0,
+      "source_sha256": "db2b147e4465e6ec22097dec95c47f9acc1127ad806832bedbd03033ff322178",
+      "voices": [
+        [
+          0,
+          50,
+          1.0
+        ],
+        [
+          4,
+          50,
+          1.0
+        ],
+        [
+          8,
+          50,
+          1.0
+        ],
+        [
+          12,
+          50,
+          1.0
+        ],
+        [
+          16,
+          50,
+          1.0
+        ],
+        [
+          20,
+          50,
+          1.0
+        ],
+        [
+          24,
+          50,
+          1.0
+        ],
+        [
+          28,
+          50,
+          1.0
+        ],
+        [
+          32,
+          50,
+          1.0
+        ],
+        [
+          36,
+          50,
+          1.0
+        ],
+        [
+          40,
+          50,
+          1.0
+        ],
+        [
+          44,
+          50,
+          1.0
+        ],
+        [
+          48,
+          50,
+          1.0
+        ],
+        [
+          52,
+          50,
+          1.0
+        ],
+        [
+          56,
+          50,
+          1.0
+        ],
+        [
+          60,
+          50,
+          1.0
+        ],
+        [
+          64,
+          50,
+          1.0
+        ],
+        [
+          68,
+          50,
+          1.0
+        ],
+        [
+          72,
+          50,
+          1.0
+        ],
+        [
+          76,
+          50,
+          1.0
+        ],
+        [
+          80,
+          50,
+          1.0
+        ],
+        [
+          84,
+          50,
+          1.0
+        ],
+        [
+          88,
+          50,
+          1.0
+        ],
+        [
+          92,
+          50,
+          1.0
+        ]
+      ],
+      "event_count": 190,
+      "peak_pcm_expected": 0.3221022717617151
+    },
+    {
+      "name": "wave",
+      "source": "E3_long_twisted",
+      "start": 600,
+      "end": 636,
+      "speed": 2,
+      "kind": "wave",
+      "title": "相位沿空间有规律地推进",
+      "subtitle": "局部环，等自然频率；从 q = 2 绕转初态出发",
+      "duration": 18.0,
+      "source_sha256": "e759af3f7d922a144e7f85d3b15f9d32545d6613093cc360ca68ab688c7946d0",
+      "voices": [
+        [
+          0,
+          50,
+          1.0
+        ],
+        [
+          4,
+          50,
+          1.0
+        ],
+        [
+          8,
+          50,
+          1.0
+        ],
+        [
+          12,
+          50,
+          1.0
+        ],
+        [
+          16,
+          53,
+          1.0
+        ],
+        [
+          20,
+          53,
+          1.0
+        ],
+        [
+          24,
+          53,
+          1.0
+        ],
+        [
+          28,
+          53,
+          1.0
+        ],
+        [
+          32,
+          57,
+          1.0
+        ],
+        [
+          36,
+          57,
+          1.0
+        ],
+        [
+          40,
+          57,
+          1.0
+        ],
+        [
+          44,
+          57,
+          1.0
+        ],
+        [
+          48,
+          62,
+          1.0
+        ],
+        [
+          52,
+          62,
+          1.0
+        ],
+        [
+          56,
+          62,
+          1.0
+        ],
+        [
+          60,
+          62,
+          1.0
+        ],
+        [
+          64,
+          65,
+          1.0
+        ],
+        [
+          68,
+          65,
+          1.0
+        ],
+        [
+          72,
+          65,
+          1.0
+        ],
+        [
+          76,
+          65,
+          1.0
+        ],
+        [
+          80,
+          69,
+          1.0
+        ],
+        [
+          84,
+          69,
+          1.0
+        ],
+        [
+          88,
+          69,
+          1.0
+        ],
+        [
+          92,
+          69,
+          1.0
+        ]
+      ],
+      "event_count": 552,
+      "peak_pcm_expected": 0.5415495873575041
+    },
+    {
+      "name": "vortex",
+      "source": "E3_grid_vortex",
+      "start": 100,
+      "end": 136,
+      "speed": 2,
+      "kind": "grid",
+      "title": "二维相位场的绕转结构",
+      "subtitle": "21 × 21 局部网格；从带单位绕转的初态出发",
+      "duration": 18.0,
+      "source_sha256": "44dd11fd20e1eac4e6030804293ee196ada09cf2c552bb84ba7a3e2a8c3e7394",
+      "voices": [
+        [
+          227,
+          50,
+          1.0
+        ],
+        [
+          269,
+          50,
+          1.0
+        ],
+        [
+          310,
+          50,
+          1.0
+        ],
+        [
+          330,
+          50,
+          1.0
+        ],
+        [
+          350,
+          53,
+          1.0
+        ],
+        [
+          369,
+          53,
+          1.0
+        ],
+        [
+          367,
+          53,
+          1.0
+        ],
+        [
+          365,
+          53,
+          1.0
+        ],
+        [
+          343,
+          57,
+          1.0
+        ],
+        [
+          320,
+          57,
+          1.0
+        ],
+        [
+          298,
+          57,
+          1.0
+        ],
+        [
+          255,
+          57,
+          1.0
+        ],
+        [
+          213,
+          62,
+          1.0
+        ],
+        [
+          171,
+          62,
+          1.0
+        ],
+        [
+          151,
+          62,
+          1.0
+        ],
+        [
+          110,
+          62,
+          1.0
+        ],
+        [
+          90,
+          65,
+          1.0
+        ],
+        [
+          71,
+          65,
+          1.0
+        ],
+        [
+          73,
+          65,
+          1.0
+        ],
+        [
+          75,
+          65,
+          1.0
+        ],
+        [
+          98,
+          69,
+          1.0
+        ],
+        [
+          120,
+          69,
+          1.0
+        ],
+        [
+          142,
+          69,
+          1.0
+        ],
+        [
+          185,
+          69,
+          1.0
+        ]
+      ],
+      "event_count": 549,
+      "peak_pcm_expected": 0.5295886865561397
+    },
+    {
+      "name": "partial",
+      "source": "E4_plateau_dt0.01",
+      "start": 600,
+      "end": 720,
+      "speed": 4,
+      "kind": "partial",
+      "title": "局部锁定与持续漂移共存",
+      "subtitle": "相同自然频率；非局部连接，相位偏移 α = 1.43",
+      "duration": 30.0,
+      "source_sha256": "e5dd13242a6821157c9c72e43d8ca178f71e769b16b187fb55fb4d677cb415c0",
+      "voices": [
+        [
+          72,
+          50,
+          1.0
+        ],
+        [
+          75,
+          50,
+          1.0
+        ],
+        [
+          78,
+          50,
+          1.0
+        ],
+        [
+          81,
+          50,
+          1.0
+        ],
+        [
+          84,
+          50,
+          1.0
+        ],
+        [
+          87,
+          50,
+          1.0
+        ],
+        [
+          0,
+          65,
+          0.24
+        ],
+        [
+          8,
+          69,
+          0.24
+        ],
+        [
+          16,
+          74,
+          0.24
+        ],
+        [
+          24,
+          65,
+          0.24
+        ],
+        [
+          32,
+          69,
+          0.24
+        ],
+        [
+          40,
+          74,
+          0.24
+        ],
+        [
+          48,
+          65,
+          0.24
+        ],
+        [
+          56,
+          69,
+          0.24
+        ]
+      ],
+      "event_count": 531,
+      "peak_pcm_expected": 0.4520900262018548
+    },
+    {
+      "name": "partial-control",
+      "source": "E4_s103_a0",
+      "start": 480,
+      "end": 600,
+      "speed": 4,
+      "kind": "partial",
+      "title": "没有相位偏移时的对照",
+      "subtitle": "同一网络、初相、自然频率与取样，α = 0",
+      "duration": 30.0,
+      "source_sha256": "3e99badb8e8d573e8fcdee8dd02a25f0ee4b07fe7cb08b13e969c3f5bf79c578",
+      "voices": [
+        [
+          72,
+          50,
+          1.0
+        ],
+        [
+          75,
+          50,
+          1.0
+        ],
+        [
+          78,
+          50,
+          1.0
+        ],
+        [
+          81,
+          50,
+          1.0
+        ],
+        [
+          84,
+          50,
+          1.0
+        ],
+        [
+          87,
+          50,
+          1.0
+        ],
+        [
+          0,
+          65,
+          0.24
+        ],
+        [
+          8,
+          69,
+          0.24
+        ],
+        [
+          16,
+          74,
+          0.24
+        ],
+        [
+          24,
+          65,
+          0.24
+        ],
+        [
+          32,
+          69,
+          0.24
+        ],
+        [
+          40,
+          74,
+          0.24
+        ],
+        [
+          48,
+          65,
+          0.24
+        ],
+        [
+          56,
+          69,
+          0.24
+        ]
+      ],
+      "event_count": 1064,
+      "peak_pcm_expected": 0.6310735439253541
+    },
+    {
+      "name": "realignment",
+      "source": "E5_validation_dt0.01",
+      "start": 600,
+      "end": 780,
+      "speed": 5,
+      "kind": "modules",
+      "title": "群间相位滑动与重新对齐",
+      "subtitle": "延迟、噪声与慢适应；有限窗口内的协调往复",
+      "duration": 36.0,
+      "source_sha256": "229fcf28bd813102f6b65f42f4d5512376432a3489d51693c29a93f6e12c00ad",
+      "voices": [
+        [
+          0,
+          50,
+          1.0
+        ],
+        [
+          4,
+          50,
+          1.0
+        ],
+        [
+          8,
+          50,
+          1.0
+        ],
+        [
+          12,
+          50,
+          1.0
+        ],
+        [
+          16,
+          50,
+          1.0
+        ],
+        [
+          20,
+          50,
+          1.0
+        ],
+        [
+          24,
+          50,
+          1.0
+        ],
+        [
+          28,
+          50,
+          1.0
+        ],
+        [
+          32,
+          53,
+          1.0
+        ],
+        [
+          36,
+          53,
+          1.0
+        ],
+        [
+          40,
+          53,
+          1.0
+        ],
+        [
+          44,
+          53,
+          1.0
+        ],
+        [
+          48,
+          53,
+          1.0
+        ],
+        [
+          52,
+          53,
+          1.0
+        ],
+        [
+          56,
+          53,
+          1.0
+        ],
+        [
+          60,
+          53,
+          1.0
+        ],
+        [
+          64,
+          57,
+          1.0
+        ],
+        [
+          68,
+          57,
+          1.0
+        ],
+        [
+          72,
+          57,
+          1.0
+        ],
+        [
+          76,
+          57,
+          1.0
+        ],
+        [
+          80,
+          57,
+          1.0
+        ],
+        [
+          84,
+          57,
+          1.0
+        ],
+        [
+          88,
+          57,
+          1.0
+        ],
+        [
+          92,
+          57,
+          1.0
+        ]
+      ],
+      "event_count": 1096,
+      "peak_pcm_expected": 0.72
+    }
+  ],
+  "partial_sampling": "Fixed core and drifting node lists selected from the independent finite-window diagnostics, not reclassified during playback; upper voices have fixed 0.24 amplitude for audibility, not a measured synchrony amplitude.",
+  "realignment_visual": "Edges omitted because only mean edge weight and final weights were archived; module coherence and phase are computed directly from theta.",
+  "scientific_images": "assets/scientific_sources.json",
+  "visual_revision": "Simplified labels; original archived trajectories and bit-identical AAC streams retained. Partial-coherence display replaced with representative real onset histories.",
+  "package_note": "Offline presentation package. Original experimental archives and duplicate audio render files are omitted; all delivered MP4/WAV media are byte-identical to the approved talk."
+}

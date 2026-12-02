@@ -1,0 +1,36 @@
+/* The existing dark, ivory and gold projection style is retained. */
+.slide{padding-top:4.5%;padding-bottom:4.2%}
+.slide h2{font-size:clamp(27px,3.05cqw,43px);line-height:1.3}
+.slide .lead{font-size:clamp(21px,2.05cqw,29px);line-height:1.65}
+.slide .body{font-size:clamp(18px,1.72cqw,24px);line-height:1.65}
+.stack{gap:22px}
+.cols{grid-template-columns:.94fr 1.16fr;gap:4%;padding-top:22px}
+.demo canvas{max-height:31cqw}
+.demo-controls{margin-top:17px}
+.inline-options{justify-content:center;margin:6px 0}
+.demo-controls button,.inline-options button{font-size:clamp(14px,1.3cqw,18px)}
+.wide-canvas{flex:1;padding-top:18px}
+.wide-canvas canvas{width:100%;max-height:29cqw}
+.evidence-switch{display:flex;flex:1;min-height:0;flex-direction:column;padding-top:20px;gap:14px}
+.evidence-switch figure{display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;justify-content:center}
+.evidence-switch img{width:90%!important;max-height:29cqw!important;flex:1;min-height:0}
+.evidence-switch figcaption{width:90%;font-size:clamp(17px,1.55cqw,22px);margin:14px 0 0}
+.spatial-eeg canvas{width:100%;height:auto;display:block;margin-bottom:16px}
+.spatial-eeg img{max-height:23cqw!important}
+.concept{grid-template-columns:115px 1fr;font-size:clamp(18px,1.75cqw,25px);padding:18px 0;gap:12px}
+.annotated-equation{margin-top:10%;grid-template-columns:.72fr 28px .76fr 28px 2.2fr;gap:0 7px}
+.under{font-size:clamp(17px,1.63cqw,23px);line-height:1.5}
+.annotated-equation>.term,.annotated-equation>.op{align-self:center}
+.annotated-equation>.under{align-self:stretch}
+.derivative{display:inline-flex;flex-direction:column;align-items:stretch;font-size:.84em;line-height:1.1;text-align:center;vertical-align:middle}
+.derivative .numerator{border-bottom:2px solid currentColor;padding:0 .16em .1em}
+.derivative .denominator{padding-top:.1em}
+.equation-bottom{margin-top:auto;padding-top:25px}
+.equation-bottom .body{margin:16px 0 0}
+.slide .caption{font-size:clamp(16px,1.45cqw,20px);line-height:1.55;margin-top:12px}
+.pair video{max-height:29cqw}
+.media{margin-top:22px}
+.modes{margin-top:18px}
+.modes button{font-size:clamp(14px,1.3cqw,18px)}
+.scientific figcaption{font-size:clamp(15px,1.3cqw,18px)}
+@media(max-width:800px){.stack{gap:12px}.cols{gap:3%;padding-top:14px}.slide .body{font-size:clamp(14px,1.72cqw,20px)}.slide .lead{font-size:clamp(17px,2.05cqw,23px)}.concept{grid-template-columns:80px 1fr;font-size:15px;padding:10px 0}.slide .caption{font-size:clamp(12px,1.45cqw,17px)}}

@@ -1,0 +1,45 @@
+(()=>{
+'use strict';
+const slides=[...document.querySelectorAll('.slide')],D=window.DEMO_DATA||{},notes=window.SPEAKER_NOTES||[];
+const $=id=>document.getElementById(id),dialogs=[...document.querySelectorAll('dialog')];
+let index=0,listening='left',pairRunning=false,syncGuard=false,timing=false,elapsed=0,lastTick=performance.now();
+const pageTimes=Array(slides.length).fill(0),budgets=slides.map(s=>Number(s.dataset.budget));
+const fmt=x=>Math.floor(x/60).toString().padStart(2,'0')+':'+Math.floor(x%60).toString().padStart(2,'0');
+const left=$('pairLeft'),right=$('pairRight'),voice=$('voice'),community=$('communityVideo');
+const demos=[];let audioContext=null;
+function context(){audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();return audioContext}
+function pauseEverything(){document.querySelectorAll('video,audio').forEach(v=>v.pause());pairRunning=false;demos.forEach(d=>{d.playing=false;d.play.textContent=d.sound?'播放与发声':'播放';if(d.oscillators){d.oscillators.forEach(o=>{try{o.stop()}catch{}});d.oscillators=[]}})}
+function updateNote(){ $('notesTitle').textContent=String(index+1).padStart(2,'0')+' · '+slides[index].querySelector('h1,h2').textContent;$('noteText').textContent=notes[index]||'';$('noteBudget').textContent='建议时长 '+fmt(budgets[index])+'，包括本页演示与停顿。'}
+function show(n,save=true){pauseEverything();index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));$('counter').textContent=String(index+1).padStart(2,'0')+' / '+slides.length;$('progress').style.width=((index+1)/slides.length*100)+'%';$('targetTime').textContent='建议 '+fmt(budgets[index]);document.title=(index+1)+' · '+slides[index].querySelector('h1,h2').textContent+' — 节律与涌现';updateNote();if(save)history.replaceState(null,'','#'+(index+1))}
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+function open(id){pauseEverything();$(id).showModal()}
+$('notesButton').onclick=()=>{updateNote();open('notesDialog')};$('sourcesButton').onclick=()=>open('sourcesDialog');$('outlineButton').onclick=()=>open('outlineDialog');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('fullButton').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.()};
+slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+'  '+s.querySelector('h1,h2').textContent;b.onclick=()=>{$('outlineDialog').close();show(i)};$('outlineList').appendChild(b)});
+document.addEventListener('keydown',e=>{if(dialogs.some(d=>d.open))return;if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;const k=e.key.toLowerCase();if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(index+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(index-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(k==='n')$('notesButton').click();else if(k==='s')$('sourcesButton').click();else if(k==='o')$('outlineButton').click();else if(k==='f')$('fullButton').click();else if(k==='t')$('timerButton').click()});
+let touchX=null;$('viewport').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX},{passive:true});$('viewport').addEventListener('touchend',e=>{if(touchX===null)return;const delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>70)show(index+(delta<0?1:-1));touchX=null},{passive:true});
+document.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{pauseEverything();voice.src='media/voice-'+b.dataset.voice+'.wav';voice.play().catch(()=>{})});$('stopVoice').onclick=()=>voice.pause();
+const communityCaptions={'formation-weak':'先听同一声部的起音如何靠近，再听三个声部怎样错开。','state-weak':'这一段加快回放，集中听三个声部的进入关系。','explanation':'六行短线记录代表节点何时起音；声音与形成过程相同。'};
+document.querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>{pauseEverything();const name=b.dataset.switch;community.src='media/'+name+'.mp4';community.poster='media/'+name+'-0000.png';community.load();$('communityCaption').textContent=communityCaptions[name];document.querySelectorAll('[data-switch]').forEach(q=>q.setAttribute('aria-pressed',q===b?'true':'false'))});
+function selectAudio(side){listening=side;left.muted=side!=='left';right.muted=side!=='right';document.querySelectorAll('[data-listen]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.listen===side?'true':'false'))}
+document.querySelectorAll('[data-listen]').forEach(b=>b.onclick=()=>selectAudio(b.dataset.listen));
+async function startPair(){document.querySelectorAll('video,audio').forEach(v=>{if(v!==left&&v!==right)v.pause()});if(left.ended||left.currentTime>=24.95)left.currentTime=right.currentTime=0;right.currentTime=left.currentTime;selectAudio(listening);try{await Promise.all([left.play(),right.play()]);pairRunning=true}catch{left.pause();right.pause();pairRunning=false}}
+$('pairPlay').onclick=()=>{if(pairRunning){left.pause();right.pause();pairRunning=false}else startPair()};$('pairReset').onclick=()=>{left.pause();right.pause();left.currentTime=right.currentTime=0;pairRunning=false;startPair()};
+$('pairSeek').oninput=e=>{left.pause();right.pause();pairRunning=false;left.currentTime=right.currentTime=Number(e.target.value);$('pairTime').textContent=Number(e.target.value).toFixed(1)+' 秒'};
+left.addEventListener('timeupdate',()=>{$('pairSeek').value=left.currentTime;$('pairTime').textContent=left.currentTime.toFixed(1)+' 秒';if(pairRunning&&Math.abs(left.currentTime-right.currentTime)>.08&&!syncGuard){syncGuard=true;right.currentTime=left.currentTime;setTimeout(()=>syncGuard=false,120)}});left.addEventListener('ended',()=>{right.pause();pairRunning=false});
+document.querySelectorAll('video,audio').forEach(v=>v.addEventListener('play',()=>{if(v===left||v===right)return;document.querySelectorAll('video,audio').forEach(other=>{if(other!==v)other.pause()});pairRunning=false}));
+$('timerButton').onclick=()=>{timing=!timing;lastTick=performance.now();$('timerButton').textContent=timing?'暂停计时 T':'继续计时 T'};
+setInterval(()=>{const now=performance.now();if(timing){const dt=(now-lastTick)/1000;elapsed+=dt;pageTimes[index]+=dt;$('elapsed').textContent=fmt(elapsed)}lastTick=now},250);
+$('exportTiming').onclick=()=>{const result={type:'user rehearsal log',elapsed_seconds:elapsed,target_total_seconds:budgets.reduce((a,b)=>a+b,0),pages:slides.map((s,i)=>({page:i+1,title:s.querySelector('h1,h2').textContent,target_seconds:budgets[i],actual_seconds:pageTimes[i]}))};const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));a.href=url;a.download='rhythm-rehearsal.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+
+document.querySelectorAll('[data-evidence]').forEach(b=>b.onclick=()=>{const cycles=b.dataset.evidence==='cycles';$('partialEvidence').src=cycles?'assets/partial-cycles.svg':'assets/partial-speed.svg';$('partialEvidence').alt=cycles?'第24页同两只钟、同一窗口的相对圈数；阴影为第25页局部放大':'同一600到1200窗口的各节点平均转速，标出稳定组';$('partialEvidenceCaption').textContent=cycles?'与第24页是同两只钟、同一时间段。纵轴增加 1，表示相对参考钟多走一圈。':'同一时间段的平均转速；稳定组的点处于接近相同的高度。';document.querySelectorAll('[data-evidence]').forEach(q=>q.setAttribute('aria-pressed',q===b))});
+
+window.initRhythmTeaching({D,demos,pauseEverything,context});
+
+// Explicit QA mode performs browser-native layout measurements, not a timing claim.
+window.runTalkLayoutAudit=async function(){const original=index,results=[];pauseEverything();await document.fonts.ready;for(let i=0;i<slides.length;i++){show(i,false);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const s=slides[i],b=s.getBoundingClientRect();let outside=[];for(const el of s.querySelectorAll('h1,h2,p,button,input,img,video,audio,canvas,.under,.term')){const q=el.getBoundingClientRect();if(q.width&&q.height&&(q.left<b.left-2||q.right>b.right+2||q.top<b.top-2||q.bottom>b.bottom+2))outside.push({tag:el.tagName,text:el.textContent.slice(0,45),rect:[q.x,q.y,q.width,q.height]})}results.push({page:i+1,overflowY:s.scrollHeight>s.clientHeight+2,outside})}show(original,false);return {viewport:[innerWidth,innerHeight],pages:results,budget:budgets.reduce((a,b)=>a+b,0)}};
+if(location.search.includes('audit=1')){setTimeout(async()=>{const report=await window.runTalkLayoutAudit();const button=document.createElement('button');button.textContent='保存布局核验';button.id='saveLayoutAudit';button.onclick=()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.href=url;a.download='talk-layout-audit.json';a.click();URL.revokeObjectURL(url)};document.querySelector('header nav').prepend(button);window.TALK_LAYOUT_AUDIT=report;const failures=report.pages.filter(p=>p.overflowY||p.outside.length);button.textContent='保存布局核验：'+failures.length+' 处待查'},1000)}
+selectAudio('left');const initial=Number(location.hash.slice(1))-1;show(Number.isInteger(initial)&&initial>=0?initial:0,false);
+})();
