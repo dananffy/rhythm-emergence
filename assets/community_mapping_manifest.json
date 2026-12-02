@@ -1,0 +1,229 @@
+{
+  "version": "community-prototype-1.0",
+  "sources": {
+    "weak": {
+      "file": "results\\E2_modules_s103_b0.015.npz",
+      "sha256": "6e145bf0d4e1a76d8194742a37f6ac2d0a9cd8ca14aceec42804ac2558e031ae"
+    },
+    "strong": {
+      "file": "results\\E2_modules_s103_b0.22.npz",
+      "sha256": "fc436f66460880f8cceb95b7c31f9427d4262883f3199507f2d4575403b20c30"
+    }
+  },
+  "held_fixed": [
+    "96 nodes",
+    "same omega and theta0 arrays",
+    "total incoming coupling 1.25",
+    "four forward phase gates per cycle",
+    "same fixed 8 voiced nodes per module",
+    "pitch map",
+    "voice parameters",
+    "one global audio gain"
+  ],
+  "changed": "inter/within weight ratio beta: 0.015 versus 0.22; weights redistribute at fixed incoming total",
+  "frequency_condition": "module omega distribution centers .91 / 1.00 / 1.09 plus fixed heterogeneity; topology alone is not claimed to cause sustained module frequencies",
+  "time_windows": {
+    "formation": [
+      0,
+      12,
+      0.5
+    ],
+    "established": [
+      80,
+      120,
+      1.6
+    ]
+  },
+  "onset_rule": "each fixed selected node, forward crossings of theta=q*pi/2, linearly interpolated on unwrapped stored phases; no snapping or packets",
+  "event_timing_error_bound_seconds": 1.0416666666666666e-05,
+  "source_sampling_interval": 0.1,
+  "voiced_nodes_zero_based": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92
+  ],
+  "pitches_midi": [
+    50,
+    53,
+    57
+  ],
+  "pitch_names": [
+    "D3",
+    "F3",
+    "A3"
+  ],
+  "artistic_choices": {
+    "harmony": "D minor triad",
+    "voicing": "8 fixed node voices per module; deterministic +/-3.5 cents",
+    "spectrum": "shared harmonic warm voice",
+    "room": "four short delayed copies of actual notes; no independent sustained bed"
+  },
+  "plain_mode": "same events/pitches/gain, shorter sine tones, no detuning or room response",
+  "master_gain": 7.6468150507042605,
+  "audio_stats": {
+    "formation-weak-warm": {
+      "peak": 0.6977431455193467,
+      "rms": 0.07968759894629951,
+      "file": "formation-weak-warm.wav"
+    },
+    "formation-weak-plain": {
+      "peak": 0.5200579374362247,
+      "rms": 0.04055576089017855,
+      "file": "formation-weak-plain.wav"
+    },
+    "formation-strong-warm": {
+      "peak": 0.72,
+      "rms": 0.0767553701195288,
+      "file": "formation-strong-warm.wav"
+    },
+    "formation-strong-plain": {
+      "peak": 0.5085969295037255,
+      "rms": 0.0393980560074329,
+      "file": "formation-strong-plain.wav"
+    },
+    "state-weak-warm": {
+      "peak": 0.5372432994821325,
+      "rms": 0.10477937196117673,
+      "file": "state-weak-warm.wav"
+    },
+    "state-weak-plain": {
+      "peak": 0.4488228776406705,
+      "rms": 0.046529458923045004,
+      "file": "state-weak-plain.wav"
+    },
+    "state-strong-warm": {
+      "peak": 0.6065090434167009,
+      "rms": 0.1556830447692178,
+      "file": "state-strong-warm.wav"
+    },
+    "state-strong-plain": {
+      "peak": 0.4744853990585508,
+      "rms": 0.06780237454840861,
+      "file": "state-strong-plain.wav"
+    }
+  },
+  "visual_grammar": {
+    "node_position": "fixed embedding, not phase position",
+    "small_hand": "node phase",
+    "node_flash": "after actual gate event, exponential decay 85ms",
+    "mean_hand": "argument of module mean, shown only when Rg>.35",
+    "halo": "module Rg",
+    "edges": "fixed deterministic subset of true weighted edges; luminance/width monotonic in W, never in coherence"
+  },
+  "clips": {
+    "formation-weak": {
+      "name": "formation-weak",
+      "condition": "weak",
+      "start": 0.0,
+      "end": 12.0,
+      "speed": 0.5,
+      "view": "observe",
+      "title": "群落怎样形成",
+      "subtitle": "群间较弱：观察同一批节点逐渐协调",
+      "frames": 576,
+      "duration": 24.0,
+      "audio_events": 183
+    },
+    "formation-strong": {
+      "name": "formation-strong",
+      "condition": "strong",
+      "start": 0.0,
+      "end": 12.0,
+      "speed": 0.5,
+      "view": "observe",
+      "title": "群间作用增强后的形成过程",
+      "subtitle": "相同初相、自然频率与总入耦合",
+      "frames": 576,
+      "duration": 24.0,
+      "audio_events": 183
+    },
+    "explanation": {
+      "name": "explanation",
+      "condition": "weak",
+      "start": 0.0,
+      "end": 12.0,
+      "speed": 0.5,
+      "view": "explain",
+      "title": "把声音追溯到节点事件",
+      "subtitle": "与观察片段使用完全相同的轨迹、时间与声音",
+      "frames": 576,
+      "duration": 24.0,
+      "audio_events": 183
+    },
+    "state-weak": {
+      "name": "state-weak",
+      "condition": "weak",
+      "start": 80.0,
+      "end": 120.0,
+      "speed": 1.6,
+      "view": "observe",
+      "title": "群内协调，群间持续错开",
+      "subtitle": "形成后的同一模型时间窗：80–120",
+      "frames": 600,
+      "duration": 25.0,
+      "audio_events": 616
+    },
+    "state-strong": {
+      "name": "state-strong",
+      "condition": "strong",
+      "start": 80.0,
+      "end": 120.0,
+      "speed": 1.6,
+      "view": "observe",
+      "title": "群间作用增强，整体关系锁定",
+      "subtitle": "形成后的同一模型时间窗：80–120",
+      "frames": 600,
+      "duration": 25.0,
+      "audio_events": 624
+    },
+    "panel-weak": {
+      "name": "panel-weak",
+      "condition": "weak",
+      "start": 80.0,
+      "end": 120.0,
+      "speed": 1.6,
+      "view": "panel",
+      "title": "群间较弱",
+      "subtitle": "",
+      "frames": 600,
+      "duration": 25.0,
+      "audio_events": 616
+    },
+    "panel-strong": {
+      "name": "panel-strong",
+      "condition": "strong",
+      "start": 80.0,
+      "end": 120.0,
+      "speed": 1.6,
+      "view": "panel",
+      "title": "群间增强",
+      "subtitle": "",
+      "frames": 600,
+      "duration": 25.0,
+      "audio_events": 624
+    }
+  },
+  "comparison": "50 seconds, weak then strong, identical 80--120 model window for both halves",
+  "notes": "Review prototypes; linear interpolation accuracy is limited by saved 0.1-time sampling; timing bound above is sample placement only, not ODE or interpolation error."
+}
