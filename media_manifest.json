@@ -1,5 +1,5 @@
 {
-  "version": "talk-1.1-readability",
+  "version": "talk-1.2-audio",
   "sample_rate": 48000,
   "fps": 24,
   "common_master_gain": 6.483563958512723,
@@ -21,12 +21,12 @@
       "name": "sync-weak",
       "source": "E1_s103_K0.08",
       "start": 0,
-      "end": 12,
-      "speed": 0.5,
+      "end": 60,
+      "speed": 2,
       "kind": "sync",
       "title": "较弱的相互作用",
       "subtitle": "同一初相与自然频率，K = 0.08",
-      "duration": 24.0,
+      "duration": 30.0,
       "source_sha256": "0b5fd44e7e59ea2cd964ad811e214c7c0509b9a0ba1385ca61cd556d7a2e76df",
       "voices": [
         [
@@ -150,19 +150,21 @@
           1.0
         ]
       ],
-      "event_count": 182,
-      "peak_pcm_expected": 0.2510151574323278
+      "event_count": 923,
+      "peak_pcm_expected": 0.5791242918604236,
+      "audio_master_gain": 8.21554253944682,
+      "audio_revision": "fixed percussive D3 ensemble, dry attack, same gain and selection for both conditions; archived crossings unchanged"
     },
     {
       "name": "sync-strong",
       "source": "E1_s103_K0.6",
       "start": 0,
-      "end": 12,
-      "speed": 0.5,
+      "end": 60,
+      "speed": 2,
       "kind": "sync",
       "title": "相位关系逐渐稳定",
       "subtitle": "同一初相与自然频率，K = 0.6",
-      "duration": 24.0,
+      "duration": 30.0,
       "source_sha256": "db2b147e4465e6ec22097dec95c47f9acc1127ad806832bedbd03033ff322178",
       "voices": [
         [
@@ -286,8 +288,10 @@
           1.0
         ]
       ],
-      "event_count": 190,
-      "peak_pcm_expected": 0.3221022717617151
+      "event_count": 911,
+      "peak_pcm_expected": 0.72,
+      "audio_master_gain": 8.21554253944682,
+      "audio_revision": "fixed percussive D3 ensemble, dry attack, same gain and selection for both conditions; archived crossings unchanged"
     },
     {
       "name": "wave",
@@ -873,6 +877,8 @@
   "partial_sampling": "Fixed core and drifting node lists selected from the independent finite-window diagnostics, not reclassified during playback; upper voices have fixed 0.24 amplitude for audibility, not a measured synchrony amplitude.",
   "realignment_visual": "Edges omitted because only mean edge weight and final weights were archived; module coherence and phase are computed directly from theta.",
   "scientific_images": "assets/scientific_sources.json",
-  "visual_revision": "Simplified labels; original archived trajectories and bit-identical AAC streams retained. Partial-coherence display replaced with representative real onset histories.",
+  "visual_revision": "Simplified labels and archived trajectories retained. Synchronization pair expanded to model time 0–60 at constant speed 2; both audio streams resynthesized from actual crossings. Other audio streams retained.",
+  "synchronization_audio_gain": 8.21554253944682,
+  "teaching_audio_revision": "Three fixed decaying harmonics per real crossing; two simultaneous strikes have absolute upper bound 0.674; no timing or model changes.",
   "package_note": "Offline presentation package. Original experimental archives and duplicate audio render files are omitted; all delivered MP4/WAV media are byte-identical to the approved talk."
 }

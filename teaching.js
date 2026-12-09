@@ -47,7 +47,20 @@ function draw(d){const g=d.canvas.getContext('2d'),t=d.time;g.clearRect(0,0,900,
   line(g,toX(mt),y-13,toX(mt),y+13,C.ink,3);text(g,'600',x0,510,25,C.muted,'center');text(g,'1200',x1,510,25,C.muted,'center');
  }
 }
-function beep(d,e,when){const ac=context(),osc=ac.createOscillator(),gain=ac.createGain();osc.type='sine';osc.frequency.value=e.j?220:146.832;gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(.12,when+.004);gain.gain.exponentialRampToValueAtTime(.0001,when+.15);osc.connect(gain);gain.connect(ac.destination);osc.start(when);osc.stop(when+.16);d.oscillators.push(osc);osc.onended=()=>{osc.disconnect();gain.disconnect();const i=d.oscillators.indexOf(osc);if(i>=0)d.oscillators.splice(i,1)}}
+function beep(d,e,when){
+ const ac=context(),f=e.j?220:146.832;
+ // One struck sound per archived crossing. Fixed harmonics clarify the attack;
+ // each clock retains its pitch. Two simultaneous strikes peak below 0.68.
+ for(const [ratio,level,decay,duration] of [[1,.26,.075,.30],[2,.052,.028,.15],[6,.025,.008,.065]]){
+  const osc=ac.createOscillator(),gain=ac.createGain();osc.type='sine';osc.frequency.value=f*ratio;
+  gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(level,when+.002);
+  gain.gain.exponentialRampToValueAtTime(level/Math.E,when+.002+decay);
+  gain.gain.exponentialRampToValueAtTime(.0001,when+duration-.008);
+  gain.gain.linearRampToValueAtTime(0,when+duration);
+  osc.connect(gain);gain.connect(ac.destination);osc.start(when);osc.stop(when+duration);
+  d.oscillators.push(osc);osc.onended=()=>{osc.disconnect();gain.disconnect();const i=d.oscillators.indexOf(osc);if(i>=0)d.oscillators.splice(i,1)};
+ }
+}
 document.querySelectorAll('[data-demo]').forEach(el=>{
  const kind=el.dataset.demo,d={el,kind,canvas:el.querySelector('canvas'),play:el.querySelector('[data-play]'),seek:el.querySelector('[data-seek]'),sound:el.dataset.sound==='true',oscillators:[],playing:false,time:0,gates:1,arrange:'spread',speed:['pair','coupled','gates'].includes(kind)?2:kind==='partial-preview'?comparison.playback_speed:1};
  d.data=kind==='fixed'?fixed:kind==='pair'?D.E0_pair_K0:kind==='coupled'?D['E0_pair_K0.6']:kind==='partial-preview'?comparison:single;d.events=d.sound?events(d.data,d.gates):[];
